@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>João Domingos Matola Muconto - Interactive CV</title>
+    <title>Sebastien CHAULET - Interactive CV</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.10/htmx.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -498,30 +498,30 @@
     <button class="print-btn" onclick="window.print()" title="Print CV">🖨️</button>
     
     <div class="language-toggle">
-        <button class="lang-btn" onclick="toggleLanguage('pt')">PT</button>
+        <button class="lang-btn" onclick="toggleLanguage('en')">EN</button>
         <span class="separator">|</span>
-        <button class="lang-btn active" onclick="toggleLanguage('en')">EN</button>
+        <button class="lang-btn active" onclick="toggleLanguage('fr')">FR</button>
     </div>
     
     <div class="container">
         <div class="header">
-            <h1 class="name">JOÃO DOMINGOS MATOLA MUCONTO</h1>
+            <h1 class="name">Sebastien CHAULET</h1>
             <div class="title">SOFTWARE ENGINEER (BACKEND, AI & AUTOMATION)</div>
             <div class="contact-info">
                 <div class="contact-item" 
                      hx-get="data:text/plain,Copied!" 
                      hx-trigger="click"
-                     onclick="navigator.clipboard.writeText('+258850452814')">
-                    📞 +258 850 452 814
+                     onclick="navigator.clipboard.writeText('+33682402233')">
+                    📞 +336 82 40 22 33
                 </div>
-                <div class="contact-item">📍 MAPUTO, MOZAMBIQUE</div>
+                <div class="contact-item">📍 Lyon, FRANCE</div>
                 <div class="contact-item" 
                      hx-get="data:text/plain,Email copied!" 
                      hx-trigger="click"
-                     onclick="navigator.clipboard.writeText('j.muconto@gmail.com')">
-                    ✉️ J.MUCONTO@GMAIL.COM
+                     onclick="navigator.clipboard.writeText('sebastien.chaulet@infortek.fr')">
+                    ✉️ sebastien.chaulet@infortek.fr
                 </div>
-                <div class="contact-item">🔗 github.com/jmuconto</div>
+                <div class="contact-item">🔗 github.com/schaulet</div>
             </div>
         </div>
 
@@ -533,11 +533,14 @@
                 onclick="toggleSection(this)">Summary</h2>
             <div class="section-content">
                 <div class="summary">
-                    Backend-focused software engineer with expertise in building secure, high-performance APIs, database-driven applications, and automation workflows. Skilled in Python (FastAPI, Django), Go, PHP (Laravel), and SQL/NoSQL databases. Experienced with AI integration using Ollama LLM, low-code tools (n8n, Zapier, Botpress), and real-time systems (PocketBase). Strong foundation in cybersecurity, incident management, and process automation. Adept at transforming business needs into scalable backend solutions with modern frontend integration (Tailwind, HTMX).
+                    Architect logiciel avec une expertise sur la création de systèmes sécurisé, d'API performante et l'automatisation des processus (DevOps)
+                    Compétences principales en Java (Spring), Python (FastAPI) et bases de données SQL/No-SQL,HTMX et Flutter
+                    Conception pragmatique des applications (architecture modulaire à l'echelle du besoin)
                 </div>
             </div>
         </div>
 
+        <!--
         <div class="section">
             <h2 class="section-title" 
                 hx-get="#" 
@@ -598,6 +601,7 @@
                 </div>
             </div>
         </div>
+        -->
 
         <div class="section">
             <h2 class="section-title" 
