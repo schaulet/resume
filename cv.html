@@ -535,7 +535,7 @@
                 <div class="contact-item">📍 MAPUTO, MOZAMBIQUE</div>
                 <div class="contact-item" data-copy="j.muconto@gmail.com">✉️ J.MUCONTO@GMAIL.COM</div>
                 <div class="contact-item">🔗 <a href="https://github.com/jmuconto" target="_blank" style="color: #555; text-decoration: none;">github.com/jmuconto</a></div>
-                <div class="contact-item">📄 <a href="https://jmuconto.github.io/resume" target="_blank" style="color: #555; text-decoration: none;">jmuconto.github.io/resume</a></div>
+                <div class="contact-item">📄 <a href="https://jmuconto.github.io/resume/cv.html" target="_blank" style="color: #555; text-decoration: none;">jmuconto.github.io/resume</a></div>
             </div>
         </div>
 
@@ -543,7 +543,11 @@
             <h2 class="section-title" onclick="toggleSection(this)">Professional Profile</h2>
             <div class="section-content">
                 <div class="summary">
-                    <strong>AI Automation Engineer</strong> with 5+ years in backend development, API integration, and incident management. Builds resilient systems using <strong>Python, FastAPI, and LLMs (Ollama)</strong> — with a natural instinct to stress-test, harden, and secure. Active open source contributor with multiple live projects demonstrating full-cycle development from prototype to deployed MVP. Currently building <strong>Tandaa</strong>, an AI-powered messaging orchestration platform.
+                    <strong>AI Automation Engineer</strong> with 5+ years of experience in backend development, API integration, and incident management across critical environments, including banking. Builds resilient, secure systems using <strong>Python, FastAPI, and LLMs (Ollama)</strong> — combining deep engineering skills with a proactive security mindset to test, harden, and protect every layer of the stack.
+                    <br><br>
+                    Active open source contributor with multiple live projects showcasing the ability to take an idea from prototype to deployed MVP, with a focus on usability, performance, and engineering best practices.
+                    <br><br>
+                    Currently building <strong>Tandaa</strong>, an AI-powered messaging orchestration platform that unifies WhatsApp, SMS, and Email — intelligently adapting tone and content for each channel to solve a real communication problem for businesses and institutions.
                 </div>
             </div>
         </div>
@@ -819,29 +823,20 @@
             langButtons.forEach(btn => btn.classList.remove('active'));
 
             if (lang === 'pt') {
-                // Check if Portuguese version exists
-                const ptLink = document.querySelector('a[href="cv_pt.html"]');
-                if (ptLink) {
-                    window.location.href = 'cv_pt.html';
-                } else {
-                    // Fallback: show a message
-                    alert('Versão em português em breve. / Portuguese version coming soon.');
-                    document.querySelector('.lang-btn[onclick="toggleLanguage(\'pt\')"]').classList.add('active');
-                }
+                // Redirect to Portuguese version
+                window.location.href = 'cv_pt.html';
             } else {
                 document.querySelector('.lang-btn[onclick="toggleLanguage(\'en\')"]').classList.add('active');
             }
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            // Copy to clipboard for contact items
             document.querySelectorAll('.contact-item[data-copy]').forEach(item => {
                 item.addEventListener('click', function() {
                     copyToClipboard(this.getAttribute('data-copy'), this);
                 });
             });
 
-            // Initialize all sections as collapsed except Professional Profile
             document.querySelectorAll('.section-content').forEach(content => {
                 const title = content.previousElementSibling;
                 if (title && !title.textContent.includes('Professional Profile')) {
