@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>João Domingos Matola Muconto - Application Support Engineer</title>
+    <title>João Domingos Matola Muconto — Engenheiro de Automação com IA</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.10/htmx.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
@@ -22,7 +22,7 @@
             font-size: 14px;
             min-height: 100vh;
         }
-        
+
         .container {
             max-width: 8.5in;
             margin: 0 auto;
@@ -36,7 +36,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .container::before {
             content: '';
             position: absolute;
@@ -46,7 +46,7 @@
             height: 4px;
             background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
         }
-        
+
         .header {
             text-align: center;
             margin-bottom: 1.5rem;
@@ -55,26 +55,26 @@
             opacity: 0;
             animation: fadeInUp 0.8s ease forwards;
         }
-        
+
         .name {
             font-size: 28px;
             font-weight: 700;
             color: #1a1a1a;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
             letter-spacing: 1px;
             background: linear-gradient(45deg, #667eea, #764ba2);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
-        .title {
+
+        .subtitle {
             font-size: 16px;
-            color: #666;
+            color: #555;
             font-weight: 500;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
         }
-        
+
         .contact-info {
             font-size: 13px;
             color: #555;
@@ -83,7 +83,7 @@
             flex-wrap: wrap;
             gap: 1rem;
         }
-        
+
         .contact-item {
             display: flex;
             align-items: center;
@@ -91,7 +91,7 @@
             transition: all 0.3s ease;
             cursor: pointer;
         }
-        
+
         .contact-item:hover {
             transform: translateY(-2px);
             color: #667eea;
@@ -102,20 +102,21 @@
             border-radius: 4px;
             padding-left: 0.5rem;
         }
-        
+
         .section {
             margin-bottom: 1.25rem;
             opacity: 0;
             animation: fadeInUp 0.8s ease forwards;
         }
-        
+
         .section:nth-child(2) { animation-delay: 0.1s; }
         .section:nth-child(3) { animation-delay: 0.2s; }
         .section:nth-child(4) { animation-delay: 0.3s; }
         .section:nth-child(5) { animation-delay: 0.4s; }
         .section:nth-child(6) { animation-delay: 0.5s; }
         .section:nth-child(7) { animation-delay: 0.6s; }
-        
+        .section:nth-child(8) { animation-delay: 0.7s; }
+
         .section-title {
             font-size: 16px;
             font-weight: 600;
@@ -129,12 +130,12 @@
             transition: all 0.3s ease;
             position: relative;
         }
-        
+
         .section-title:hover {
             color: #667eea;
             border-bottom-color: #667eea;
         }
-        
+
         .section-title::after {
             content: '▼';
             position: absolute;
@@ -144,17 +145,17 @@
             opacity: 0.5;
             transition: transform 0.3s ease;
         }
-        
+
         .section-content {
             transition: all 0.3s ease;
         }
-        
+
         .section-content.collapsed {
             max-height: 0;
             overflow: hidden;
             opacity: 0;
         }
-        
+
         .section-content.collapsed + .section-title::after {
             transform: rotate(-90deg);
         }
@@ -162,13 +163,13 @@
         .section-content.collapsed + .section-title {
             border-bottom-color: transparent;
         }
-        
+
         .summary {
             text-align: justify;
             color: #444;
             line-height: 1.7;
         }
-        
+
         .experience-item, .project-item {
             margin-bottom: 1rem;
             padding: 1rem;
@@ -177,36 +178,36 @@
             cursor: pointer;
             border-left: 3px solid transparent;
         }
-        
+
         .experience-item:hover, .project-item:hover {
             background: #f8f9fa;
             border-left-color: #667eea;
             transform: translateX(5px);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-        
+
         .job-header {
             margin-bottom: 0.5rem;
         }
-        
+
         .company {
             font-weight: 600;
             color: #1a1a1a;
             font-size: 15px;
         }
-        
+
         .job-title {
             font-weight: 500;
             color: #333;
             margin-bottom: 0.25rem;
         }
-        
+
         .duration {
             font-size: 13px;
             color: #666;
             font-style: italic;
         }
-        
+
         .job-description {
             margin-left: 1rem;
             max-height: 0;
@@ -214,27 +215,27 @@
             transition: all 0.3s ease;
             opacity: 0;
         }
-        
+
         .experience-item.expanded .job-description,
         .project-item.expanded .project-description {
             max-height: 800px;
             opacity: 1;
             margin-top: 0.5rem;
         }
-        
+
         .job-description ul, .project-description ul {
             list-style: none;
             margin: 0;
             padding: 0;
         }
-        
+
         .job-description li, .project-description li {
             margin-bottom: 0.4rem;
             position: relative;
             padding-left: 1rem;
             color: #444;
         }
-        
+
         .job-description li:before, .project-description li:before {
             content: "●";
             color: #667eea;
@@ -242,14 +243,14 @@
             left: 0;
             font-weight: bold;
         }
-        
+
         .projects-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
             margin-bottom: 1rem;
         }
-        
+
         .project-item {
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             padding: 0.75rem;
@@ -258,54 +259,95 @@
             position: relative;
             overflow: hidden;
         }
-        
+
+        .project-item.featured {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
         .project-title {
             font-weight: 600;
             color: #1a1a1a;
             font-size: 13px;
             margin-bottom: 0.25rem;
         }
-        
+
         .project-tech {
             font-size: 11px;
             color: #667eea;
             margin-bottom: 0.5rem;
             font-weight: 500;
         }
-        
+
+        .project-demo {
+            font-size: 11px;
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .project-demo a {
+            color: #059669;
+            text-decoration: none;
+        }
+
+        .project-demo a:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 0.1rem 0.5rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-blue {
+            background: #667eea;
+        }
+
+        .badge-green {
+            background: #059669;
+        }
+
         .skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: 0.75rem;
         }
-        
+
         .skill-category {
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             padding: 0.75rem;
             border-radius: 8px;
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             transition: all 0.3s ease;
             cursor: pointer;
         }
-        
+
         .skill-category:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
         }
-        
+
         .skill-title {
             font-weight: 600;
             color: #333;
             font-size: 13px;
             margin-bottom: 0.25rem;
         }
-        
+
         .skill-list {
             color: #555;
             font-size: 12px;
             line-height: 1.5;
         }
-        
+
         .education-item {
             margin-bottom: 0.75rem;
             padding: 0.75rem;
@@ -314,28 +356,28 @@
             transition: all 0.3s ease;
             cursor: pointer;
         }
-        
+
         .education-item:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
         }
-        
+
         .degree {
             font-weight: 600;
             color: #1a1a1a;
         }
-        
+
         .institution {
             color: #666;
             font-size: 13px;
         }
-        
+
         .certification-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 0.5rem;
         }
-        
+
         .certification-item {
             font-size: 12px;
             color: #444;
@@ -345,13 +387,13 @@
             transition: all 0.3s ease;
             cursor: pointer;
         }
-        
+
         .certification-item:hover {
             background: linear-gradient(45deg, #667eea, #764ba2);
             color: white;
             transform: scale(1.02);
         }
-        
+
         .print-btn {
             position: fixed;
             top: 20px;
@@ -365,28 +407,27 @@
             font-size: 18px;
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
             z-index: 1000;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease;
         }
-        
+
         .print-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            transform: scale(1.1);
         }
-        
+
         .language-toggle {
             position: fixed;
             top: 20px;
             left: 20px;
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
             border-radius: 25px;
             padding: 0.5rem 1rem;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             z-index: 1000;
         }
-        
+
         .lang-btn {
             background: none;
             border: none;
@@ -394,63 +435,83 @@
             font-weight: 600;
             color: #666;
             cursor: pointer;
-            padding: 0.5rem 0.75rem;
+            padding: 0.5rem;
             border-radius: 15px;
             transition: all 0.3s ease;
         }
-        
+
         .lang-btn.active {
             background: linear-gradient(45deg, #667eea, #764ba2);
             color: white;
         }
-        
+
         .lang-btn:hover:not(.active) {
             color: #667eea;
-            background: rgba(102, 126, 234, 0.1);
         }
-        
+
+        .footer-links {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
         @media print {
             body { print-color-adjust: exact; background: white; }
             .container { box-shadow: none; margin: 0; padding: 0.5in; border-radius: 0; }
             .print-btn, .language-toggle { display: none; }
             .section-content, .job-description, .project-description { max-height: none !important; opacity: 1 !important; }
+            .experience-item, .project-item { break-inside: avoid; }
         }
 
         @media (max-width: 768px) {
-            .container { padding: 0.3in; margin-top: 1rem; margin-bottom: 1rem; }
-            .name { font-size: 22px; }
-            .contact-info { font-size: 11px; gap: 0.5rem; }
+            .container { padding: 0.4in; margin-top: 1rem; margin-bottom: 1rem; }
             .projects-grid { grid-template-columns: 1fr; }
             .skills-grid { grid-template-columns: 1fr; }
             .certification-list { grid-template-columns: 1fr; }
-            .language-toggle { top: 10px; left: 10px; padding: 0.3rem 0.6rem; }
-            .lang-btn { font-size: 12px; padding: 0.3rem 0.5rem; }
+            .name { font-size: 22px; }
+            .contact-info { font-size: 11px; gap: 0.5rem; flex-wrap: wrap; }
+            .language-toggle { top: 10px; left: 10px; padding: 0.3rem 0.7rem; }
+            .print-btn { top: 10px; right: 10px; padding: 0.7rem; font-size: 14px; }
         }
     </style>
 </head>
 <body>
     <button class="print-btn" onclick="window.print()" title="Imprimir CV">🖨️</button>
-    
+
     <div class="language-toggle">
         <button class="lang-btn active" onclick="toggleLanguage('pt')">PT</button>
         <span style="margin: 0 0.5rem; color: #ddd;">|</span>
         <button class="lang-btn" onclick="toggleLanguage('en')">EN</button>
     </div>
-    
+
     <div class="container">
         <div class="header">
             <h1 class="name">JOÃO DOMINGOS MATOLA MUCONTO</h1>
-            <div class="title">Application Support Engineer | Data Analyst | Programmer</div>
+            <div class="subtitle">Engenheiro de Automação com IA | Backend &amp; Integração de Sistemas</div>
             <div class="contact-info">
                 <div class="contact-item" data-copy="+258850452814">📞 +258 850 452 814</div>
                 <div class="contact-item">📍 MAPUTO, MOÇAMBIQUE</div>
                 <div class="contact-item" data-copy="j.muconto@gmail.com">✉️ J.MUCONTO@GMAIL.COM</div>
-                <div class="contact-item">🔗 github.com/jmuconto</div>
+                <div class="contact-item">🔗 <a href="https://github.com/jmuconto" target="_blank" style="color: #555; text-decoration: none;">github.com/jmuconto</a></div>
+                <div class="contact-item">📄 <a href="https://jmuconto.github.io/resume" target="_blank" style="color: #555; text-decoration: none;">jmuconto.github.io/resume</a></div>
             </div>
         </div>
 
@@ -458,7 +519,7 @@
             <h2 class="section-title" onclick="toggleSection(this)">Perfil Profissional</h2>
             <div class="section-content">
                 <div class="summary">
-                    Profissional de TI com experiência em <strong>suporte aplicacional</strong>, <strong>análise de dados</strong>, desenvolvimento de software e operações de produção em ambientes bancários e empresariais. Experiência em gestão de incidentes, automação de processos, integração de sistemas, análise de dados e desenvolvimento backend utilizando <strong>Python, C#, SQL e APIs REST</strong>. Orientado para a melhoria contínua, fiabilidade operacional e suporte à tomada de decisão através de dados.
+                    <strong>Engenheiro de Automação com IA</strong> com mais de 5 anos de experiência em desenvolvimento backend, integração de APIs e gestão de incidentes. Constrói sistemas resilientes usando <strong>Python, FastAPI e LLMs (Ollama)</strong> — com um instinto natural para testar, endurecer e proteger. Contribuidor ativo de código aberto com múltiplos projetos ao vivo demonstrando desenvolvimento de ciclo completo, desde protótipo até MVP implantado. Atualmente construindo <strong>Tandaa</strong>, uma plataforma de orquestração de mensagens com IA.
                 </div>
             </div>
         </div>
@@ -466,72 +527,151 @@
         <div class="section">
             <h2 class="section-title" onclick="toggleSection(this)">Experiência Profissional</h2>
             <div class="section-content">
-                
+
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
                         <div class="company">MARRAR, LDA – Programador / Analista de Sistemas</div>
-                        <div class="job-title">Subcontratado no ABSA Moçambique</div>
+                        <div class="job-title">Subcontratado na ABSA Moçambique</div>
                         <div class="duration">Setembro 2024 – Presente</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Suporte L2/L3 a aplicações bancárias críticas.</li>
-                            <li>Gestão de incidentes, problemas e mudanças em ambiente de produção.</li>
-                            <li>Desenvolvimento de ferramentas de automação e reporting utilizando Python e C#.</li>
-                            <li>Análise de dados operacionais para identificação de tendências e melhoria contínua.</li>
-                            <li>Produção de relatórios operacionais e apoio à monitoria de indicadores.</li>
-                            <li>Suporte a bases de dados SQL Server e Oracle.</li>
-                            <li>Diagnóstico de integrações, APIs REST, autenticação e processos batch.</li>
-                            <li>Colaboração com equipas de desenvolvimento, infraestrutura e negócio.</li>
+                            <li>Suporte L2/L3 para aplicações bancárias críticas com gestão de incidentes, problemas e mudanças</li>
+                            <li>Desenvolvimento de ferramentas de automação e relatórios usando Python e C# — reduzindo o tempo de relatórios manuais em ~30%</li>
+                            <li>Análise de causa raiz em incidentes recorrentes e implementação de medidas preventivas</li>
+                            <li>Suporte a bases de dados SQL Server e Oracle, diagnóstico de integrações, APIs REST e processos batch</li>
+                            <li>Colaboração com equipas de desenvolvimento, infraestrutura e negócios</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">FOSS LABS SERVICE – Fundador | Programador | Suporte Técnico</div>
+                        <div class="company">FOSS LABS SERVICE – Consultor de TI</div>
                         <div class="duration">Setembro 2023 – Setembro 2024</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Desenvolvimento e personalização de soluções ERP baseadas em tecnologias Open Source.</li>
-                            <li>Implementação de integrações entre sistemas utilizando APIs REST.</li>
-                            <li>Desenvolvimento de automações para processos operacionais e geração de relatórios.</li>
-                            <li>Administração de bases de dados MySQL e suporte técnico aos clientes.</li>
-                            <li>Implementação de melhorias de segurança e avaliações de cibersegurança.</li>
-                            <li>Desenvolvimento e manutenção de aplicações internas utilizando Python, Django, web2py, SQLAlchemy e Odoo.</li>
+                            <li>Modernização backend para portais e sistemas ERP (Odoo, Django, FastAPI)</li>
+                            <li>Conceção e implementação de fluxos de trabalho automatizados para operações de TI e relatórios usando n8n e Python</li>
+                            <li>Otimização de estruturas de bases de dados (PostgreSQL, SQL Server) e integração de APIs REST externas</li>
+                            <li>Construção de dashboards de monitorização para identificar proativamente falhas de integração</li>
+                            <li>Implementação de melhorias de segurança e avaliações de cibersegurança</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">IGREJA MESSIÂNICA MUNDIAL – Missionário</div>
+                        <div class="company">WORLD MESSIANIC CHURCH – Missionário / Coordenador de Sistemas</div>
                         <div class="duration">2016 – 2023</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Digitalização de processos administrativos e automatização de tarefas.</li>
-                            <li>Desenvolvimento de relatórios e apoio à gestão de informação.</li>
-                            <li>Administração de bases de dados MySQL e suporte às aplicações internas.</li>
+                            <li>Liderança de iniciativas humanitárias e educacionais em vários países</li>
+                            <li>Gestão de sistemas organizacionais e ferramentas digitais comunitárias</li>
+                            <li>Desenvolvimento de fluxos de trabalho de comunicação inter-equipas e dashboards de relatórios</li>
+                            <li>Digitalização de processos administrativos e automação de tarefas</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">DELIMITE, LDA – Programador Web</div>
+                        <div class="company">DELIMITE, LDA – Desenvolvedor Web</div>
                         <div class="duration">2014 – 2015</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Desenvolvimento de aplicações Web utilizando WordPress, Joomla e PHP.</li>
-                            <li>Desenvolvimento de funcionalidades backend e integração com bases de dados.</li>
-                            <li>Optimização de desempenho e implementação de boas práticas de segurança.</li>
+                            <li>Desenvolvimento de aplicações baseadas em CMS (WordPress, Joomla) com lógica backend segura</li>
+                            <li>Realização de hardening de sistemas e ajuste de desempenho</li>
+                            <li>Desenvolvimento de funcionalidades backend e integração de bases de dados</li>
                         </ul>
                     </div>
                 </div>
 
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title" onclick="toggleSection(this)">Projetos Pessoais</h2>
+            <div class="section-content">
+                <div class="projects-grid">
+
+                    <div class="project-item featured" onclick="toggleProjectDetails(this)">
+                        <span class="badge">🚀 Destaque</span>
+                        <div class="project-title">CV Interativo — Plataforma Moderna de Currículo</div>
+                        <div class="project-tech">HTMX · Vanilla JS · CSS3 · JSON</div>
+                        <div class="project-demo">
+                            <a href="https://jmuconto.github.io/resume" target="_blank">🔗 Demonstração Ao Vivo</a>
+                            <a href="https://github.com/jmuconto/resume" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Secções expansíveis interativas, alternância de idiomas (PT/EN)</li>
+                                <li>Sistema de blog estático com tags, tempo de leitura e cache de sessão</li>
+                                <li>Cabeçalhos CSP, sanitização XSS, bloqueio de eval(), encriptação de dados</li>
+                                <li>Carregamento lazy, ecrãs skeleton, batching DOM — <strong>zero dependências</strong></li>
+                                <li>Licença MIT</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge badge-blue">🔷 MVP</span>
+                        <div class="project-title">Tandaa — Orquestração de Mensagens com IA</div>
+                        <div class="project-tech">Flask · HTMX · Ollama · Twilio · PostgreSQL</div>
+                        <div class="project-demo">
+                            <a href="https://youtu.be/GXGMEa0yoFk" target="_blank">📺 Vídeo de Demonstração</a>
+                            <a href="https://github.com/jmuconto/TandaaV2" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>API unificada para WhatsApp, SMS, Email com adaptação de canal por IA (Ollama)</li>
+                                <li>API de status de mensagens em tempo real, interface de testes, validação internacional</li>
+                                <li>Suporte a múltiplos destinatários, proteção contra auto-entrega, design mobile-first</li>
+                                <li>2 meses a tempo parcial + 3 meses quase a tempo total — primeiros utilizadores envolvidos</li>
+                                <li>Licença MIT</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge badge-green">🧠 RAG</span>
+                        <div class="project-title">EdugestAI — Agente de Informação Estudantil</div>
+                        <div class="project-tech">FastAPI · Ollama · LangChain · PostgreSQL · JWT</div>
+                        <div class="project-demo">
+                            <a href="https://github.com/jmuconto/EduGestAI" target="_blank">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Agente de chat com IA respondendo a perguntas de pais/professores (presenças, notas, horários)</li>
+                                <li>RAG sobre dados escolares estruturados com controlo de acesso baseado em funções</li>
+                                <li>Histórico de conversas, filtragem de prompts para privacidade de dados</li>
+                                <li>Licença MIT</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge">📄 OSS</span>
+                        <div class="project-title">OpenResume — Construtor de Currículos</div>
+                        <div class="project-tech">FastAPI · HTMX · Tailwind · WeasyPrint</div>
+                        <div class="project-demo">
+                            <a href="https://jmuconto.github.io/openresume" target="_blank">🔗 Demonstração Ao Vivo</a>
+                            <a href="https://github.com/jmuconto/openresume" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Construtor leve de currículos que gera PDFs limpos a partir de JSON</li>
+                                <li>Pré-visualização ao vivo, entrada JSON, exportação PDF com um clique</li>
+                                <li>Zero frameworks JS pesados, totalmente responsivo</li>
+                                <li>Licença MIT</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
 
@@ -540,50 +680,50 @@
             <div class="section-content">
                 <div class="skills-grid">
                     <div class="skill-category">
-                        <div class="skill-title">Suporte Aplicacional</div>
-                        <div class="skill-list">Suporte L2/L3, Gestão de Incidentes, Gestão de Problemas, Gestão de Mudanças, RCA, Monitoria, SLA</div>
+                        <div class="skill-title">🧠 IA &amp; Automação</div>
+                        <div class="skill-list">Ollama LLM, LangChain, RAG, n8n, Zapier, Botpress, UIPath, Automation Anywhere</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Análise de Dados</div>
-                        <div class="skill-list">SQL, Reporting, BI, Validação de Dados, Dashboards, Power BI, Excel Avançado, Streamlit/Pandas</div>
+                        <div class="skill-title">⚙️ Desenvolvimento Backend</div>
+                        <div class="skill-list">Python, Go, C#, PHP, FastAPI, Django, Flask, Laravel, .NET</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Programação</div>
-                        <div class="skill-list">Python, C#, PHP, Go, SQL, Ruby</div>
+                        <div class="skill-title">🗄️ Bases de Dados</div>
+                        <div class="skill-list">PostgreSQL, SQL Server, Oracle, MySQL, SQLite, MongoDB</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Backend & Integração</div>
-                        <div class="skill-list">FastAPI, Django, Ruby on Rails, Hanami, Flask, Laravel, ASP.NET, REST APIs, Postman</div>
+                        <div class="skill-title">☁️ DevOps &amp; Cloud</div>
+                        <div class="skill-list">Docker, GitHub Actions, GitLab CI/CD, Nginx, Fundamentos AWS</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Bases de Dados</div>
-                        <div class="skill-list">SQL Server, Oracle, PostgreSQL, MySQL, SQLite, MongoDB</div>
+                        <div class="skill-title">🔐 Segurança</div>
+                        <div class="skill-list">Programação Segura, OWASP Top 10, Nmap, Wireshark, CSP, Prevenção XSS</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Automação & IA</div>
-                        <div class="skill-list">Python Automation, n8n, Zapier, UIPath, Automation Anywhere, Ollama LLM, Botpress</div>
+                        <div class="skill-title">📊 Incidentes &amp; Mudanças</div>
+                        <div class="skill-list">ServiceNow, Jira, Notion, RCA, Monitorização SLA</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Infraestrutura</div>
-                        <div class="skill-list">Linux, Windows Server, Docker, Git, GitHub Actions, GitLab CI/CD, Nginx, AWS Fundamentals</div>
+                        <div class="skill-title">🖥️ SO</div>
+                        <div class="skill-list">Windows Server, Linux</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Cibersegurança</div>
-                        <div class="skill-list">Secure Coding, Nmap, Wireshark</div>
+                        <div class="skill-title">📱 Frontend</div>
+                        <div class="skill-list">HTMX, Tailwind CSS, Vanilla JS, Design Responsivo</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="section">
-            <h2 class="section-title" onclick="toggleSection(this)">Formação Académica</h2>
+            <h2 class="section-title" onclick="toggleSection(this)">Educação</h2>
             <div class="section-content">
                 <div class="education-item">
-                    <div class="degree">Licenciatura em Informática de Gestão</div>
+                    <div class="degree">Licenciatura em Gestão de Informação</div>
                     <div class="institution">Universidade Politécnica – Maputo</div>
                 </div>
                 <div class="education-item">
-                    <div class="degree">Bacharelado em Teologia</div>
+                    <div class="degree">Bacharel em Teologia</div>
                     <div class="institution">Faculdade Messiânica – São Paulo</div>
                 </div>
             </div>
@@ -593,14 +733,14 @@
             <h2 class="section-title" onclick="toggleSection(this)">Certificações</h2>
             <div class="section-content">
                 <div class="certification-list">
-                    <div class="certification-item">IBM – Business Intelligence</div>
-                    <div class="certification-item">IBM – Generative AI</div>
-                    <div class="certification-item">Cisco – Cybersecurity</div>
+                    <div class="certification-item">Cisco – Cibersegurança</div>
                     <div class="certification-item">Cisco – Ethical Hacking</div>
-                    <div class="certification-item">Cisco – Endpoint Security</div>
-                    <div class="certification-item">Microsoft – C# Fundamentals</div>
+                    <div class="certification-item">Cisco – Segurança de Endpoint</div>
+                    <div class="certification-item">Microsoft – Fundamentos C#</div>
                     <div class="certification-item">Automation Anywhere – RPA</div>
                     <div class="certification-item">UniAthena – Python Masterclass</div>
+                    <div class="certification-item">IBM – Business Intelligence</div>
+                    <div class="certification-item">IBM – Generative AI</div>
                 </div>
             </div>
         </div>
@@ -612,6 +752,16 @@
                     <strong>Português</strong> (Nativo) | <strong>Inglês</strong> (Fluente, B2) | <strong>Japonês</strong> (Básico, JLPT N4)
                 </div>
             </div>
+        </div>
+
+        <div class="footer-links">
+            📄 <strong>Portfólio Ao Vivo:</strong> <a href="https://jmuconto.github.io/resume" target="_blank">jmuconto.github.io/resume</a>
+            &nbsp;·&nbsp;
+            🐙 <strong>GitHub:</strong> <a href="https://github.com/jmuconto" target="_blank">github.com/jmuconto</a>
+            &nbsp;·&nbsp;
+            📧 <a href="mailto:j.muconto@gmail.com">j.muconto@gmail.com</a>
+            <br>
+            <span style="font-size: 11px; color: #bbb;">Feito com ❤️ — Licença MIT</span>
         </div>
     </div>
 
@@ -631,43 +781,38 @@
             content.classList.toggle('collapsed');
             element.classList.toggle('collapsed-title', content.classList.contains('collapsed'));
         }
-        
+
         function toggleExperienceDetails(element) {
             element.classList.toggle('expanded');
         }
-        
+
         function toggleProjectDetails(element) {
             element.classList.toggle('expanded');
         }
-        
+
         function toggleLanguage(lang) {
-            // Remove active class from all buttons
             const langButtons = document.querySelectorAll('.lang-btn');
             langButtons.forEach(btn => btn.classList.remove('active'));
-            
+
             if (lang === 'en') {
-                // Redirect to the English version (cv.html)
                 window.location.href = 'cv.html';
             } else {
-                // Stay on Portuguese version
                 document.querySelector('.lang-btn[onclick="toggleLanguage(\'pt\')"]').classList.add('active');
             }
         }
-        
+
         document.addEventListener('DOMContentLoaded', function() {
-            // Copy to clipboard functionality
             document.querySelectorAll('.contact-item[data-copy]').forEach(item => {
                 item.addEventListener('click', function() {
                     copyToClipboard(this.getAttribute('data-copy'), this);
                 });
             });
 
-            // Initialize all sections as collapsed except Profile
             document.querySelectorAll('.section-content').forEach(content => {
-                const sectionTitle = content.previousElementSibling;
-                if (sectionTitle && !sectionTitle.textContent.includes('Perfil')) {
+                const title = content.previousElementSibling;
+                if (title && !title.textContent.includes('Perfil Profissional')) {
                     content.classList.add('collapsed');
-                    sectionTitle.classList.add('collapsed-title');
+                    title.classList.add('collapsed-title');
                 }
             });
         });
