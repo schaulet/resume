@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>João Domingos Matola Muconto - CV</title>
+    <title>João Domingos Matola Muconto — AI Automation Engineer</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.10/htmx.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -267,6 +267,11 @@
             overflow: hidden;
         }
 
+        .project-item.featured {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
         .project-title {
             font-weight: 600;
             color: #1a1a1a;
@@ -279,6 +284,42 @@
             color: #667eea;
             margin-bottom: 0.5rem;
             font-weight: 500;
+        }
+
+        .project-demo {
+            font-size: 11px;
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .project-demo a {
+            color: #059669;
+            text-decoration: none;
+        }
+
+        .project-demo a:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 0.1rem 0.5rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-blue {
+            background: #667eea;
+        }
+
+        .badge-green {
+            background: #059669;
         }
 
         .skills-grid {
@@ -373,6 +414,11 @@
             font-size: 18px;
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
             z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
         }
 
         .language-toggle {
@@ -406,6 +452,46 @@
             color: white;
         }
 
+        .lang-btn:hover:not(.active) {
+            color: #667eea;
+        }
+
+        .live-link {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-left: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .live-link:hover {
+            background: #047857;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -416,6 +502,18 @@
             .container { box-shadow: none; margin: 0; padding: 0.5in; border-radius: 0; }
             .print-btn, .language-toggle { display: none; }
             .section-content, .job-description, .project-description { max-height: none !important; opacity: 1 !important; }
+            .experience-item, .project-item { break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0.4in; margin-top: 1rem; margin-bottom: 1rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .certification-list { grid-template-columns: 1fr; }
+            .name { font-size: 22px; }
+            .contact-info { font-size: 11px; gap: 0.5rem; flex-wrap: wrap; }
+            .language-toggle { top: 10px; left: 10px; padding: 0.3rem 0.7rem; }
+            .print-btn { top: 10px; right: 10px; padding: 0.7rem; font-size: 14px; }
         }
     </style>
 </head>
@@ -431,12 +529,13 @@
     <div class="container">
         <div class="header">
             <h1 class="name">JOÃO DOMINGOS MATOLA MUCONTO</h1>
-            <div class="subtitle">Application Support Engineer | Data Analyst | Programmer</div>
+            <div class="subtitle">AI Automation Engineer | Backend &amp; Systems Integration</div>
             <div class="contact-info">
                 <div class="contact-item" data-copy="+258850452814">📞 +258 850 452 814</div>
                 <div class="contact-item">📍 MAPUTO, MOZAMBIQUE</div>
                 <div class="contact-item" data-copy="j.muconto@gmail.com">✉️ J.MUCONTO@GMAIL.COM</div>
-                <div class="contact-item">🔗 github.com/jmuconto</div>
+                <div class="contact-item">🔗 <a href="https://github.com/jmuconto" target="_blank" style="color: #555; text-decoration: none;">github.com/jmuconto</a></div>
+                <div class="contact-item">📄 <a href="https://jmuconto.github.io/resume" target="_blank" style="color: #555; text-decoration: none;">jmuconto.github.io/resume</a></div>
             </div>
         </div>
 
@@ -444,7 +543,7 @@
             <h2 class="section-title" onclick="toggleSection(this)">Professional Profile</h2>
             <div class="section-content">
                 <div class="summary">
-                    IT professional with experience in <strong>application support</strong>, <strong>data analysis</strong>, software development, and production operations in banking and enterprise environments. Experienced in incident management, process automation, system integration, data analysis, and backend development using <strong>Python, C#, SQL, and REST APIs</strong>. Focused on continuous improvement, operational reliability, and data-driven decision support.
+                    <strong>AI Automation Engineer</strong> with 5+ years in backend development, API integration, and incident management. Builds resilient systems using <strong>Python, FastAPI, and LLMs (Ollama)</strong> — with a natural instinct to stress-test, harden, and secure. Active open source contributor with multiple live projects demonstrating full-cycle development from prototype to deployed MVP. Currently building <strong>Tandaa</strong>, an AI-powered messaging orchestration platform.
                 </div>
             </div>
         </div>
@@ -455,51 +554,48 @@
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">MARRAR, LDA – Programmer / Systems Analyst</div>
+                        <div class="company">MARRAR, LDA – Software Developer / Systems Analyst</div>
                         <div class="job-title">Subcontracted at ABSA Moçambique</div>
                         <div class="duration">September 2024 – Present</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>L2/L3 support for critical banking applications.</li>
-                            <li>Incident, problem, and change management in production environments.</li>
-                            <li>Development of automation and reporting tools using Python and C#.</li>
-                            <li>Analysis of operational data to identify trends and drive continuous improvement.</li>
-                            <li>Production of operational reports and support for KPI monitoring.</li>
-                            <li>Support for SQL Server and Oracle databases.</li>
-                            <li>Diagnosis of integrations, REST APIs, authentication, and batch processes.</li>
-                            <li>Collaboration with development, infrastructure, and business teams.</li>
+                            <li>L2/L3 support for critical banking applications with incident, problem, and change management</li>
+                            <li>Develop automation and reporting tools using Python and C# — reducing manual reporting time by ~30%</li>
+                            <li>Perform root-cause analysis on recurring incidents and implement preventive measures</li>
+                            <li>Support SQL Server and Oracle databases, diagnose integrations, REST APIs, and batch processes</li>
+                            <li>Collaborate with development, infrastructure, and business teams</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">FOSS LABS SERVICE – Founder | Programmer | Technical Support</div>
+                        <div class="company">FOSS LABS SERVICE – IT Consultant</div>
                         <div class="duration">September 2023 – September 2024</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Development and customization of ERP solutions based on Open Source technologies.</li>
-                            <li>Implementation of system integrations using REST APIs.</li>
-                            <li>Development of automations for operational processes and report generation.</li>
-                            <li>MySQL database administration and client technical support.</li>
-                            <li>Implementation of security improvements and cybersecurity assessments.</li>
-                            <li>Development and maintenance of internal applications using Python, Django, web2py, SQLAlchemy, and Odoo.</li>
+                            <li>Delivered backend modernisation for portals and ERP systems (Odoo, Django, FastAPI)</li>
+                            <li>Designed and implemented automation workflows for IT operations and reporting using n8n and Python</li>
+                            <li>Optimised database structures (PostgreSQL, SQL Server) and integrated external REST APIs</li>
+                            <li>Built monitoring dashboards to proactively flag integration failures</li>
+                            <li>Implemented security improvements and cybersecurity assessments</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="experience-item" onclick="toggleExperienceDetails(this)">
                     <div class="job-header">
-                        <div class="company">WORLD MESSIANIC CHURCH – Missionary</div>
+                        <div class="company">WORLD MESSIANIC CHURCH – Missionary / Systems Coordinator</div>
                         <div class="duration">2016 – 2023</div>
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Digitization of administrative processes and task automation.</li>
-                            <li>Report development and information management support.</li>
-                            <li>MySQL database administration and internal application support.</li>
+                            <li>Led humanitarian and educational initiatives across multiple countries</li>
+                            <li>Managed organisational systems and community digital tools</li>
+                            <li>Developed cross-team communication workflows and reporting dashboards</li>
+                            <li>Digitized administrative processes and task automation</li>
                         </ul>
                     </div>
                 </div>
@@ -511,9 +607,9 @@
                     </div>
                     <div class="job-description">
                         <ul>
-                            <li>Development of web applications using WordPress, Joomla, and PHP.</li>
-                            <li>Backend functionality development and database integration.</li>
-                            <li>Performance optimization and implementation of security best practices.</li>
+                            <li>Developed CMS-based applications (WordPress, Joomla) with secure backend logic</li>
+                            <li>Performed system hardening and performance tuning</li>
+                            <li>Backend functionality development and database integration</li>
                         </ul>
                     </div>
                 </div>
@@ -522,40 +618,122 @@
         </div>
 
         <div class="section">
+            <h2 class="section-title" onclick="toggleSection(this)">Personal Projects</h2>
+            <div class="section-content">
+                <div class="projects-grid">
+
+                    <div class="project-item featured" onclick="toggleProjectDetails(this)">
+                        <span class="badge">🚀 Flagship</span>
+                        <div class="project-title">Interactive CV — Modern Resume Platform</div>
+                        <div class="project-tech">HTMX · Vanilla JS · CSS3 · JSON</div>
+                        <div class="project-demo">
+                            <a href="https://jmuconto.github.io/resume" target="_blank">🔗 Live Demo</a>
+                            <a href="https://github.com/jmuconto/resume" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Interactive expandable sections, multi-language toggle (EN/PT)</li>
+                                <li>Static blog system with tags, reading time, and session caching</li>
+                                <li>CSP headers, XSS sanitization, eval() blocking, data encryption</li>
+                                <li>Lazy loading, skeleton screens, DOM batching — <strong>zero dependencies</strong></li>
+                                <li>MIT License</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge badge-blue">🔷 MVP</span>
+                        <div class="project-title">Tandaa — AI-Powered Messaging Orchestration</div>
+                        <div class="project-tech">Flask · HTMX · Ollama · Twilio · PostgreSQL</div>
+                        <div class="project-demo">
+                            <a href="https://youtu.be/GXGMEa0yoFk" target="_blank">📺 Demo Video</a>
+                            <a href="https://github.com/jmuconto/TandaaV2" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Unified API for WhatsApp, SMS, Email with AI (Ollama) channel adaptation</li>
+                                <li>Real-time messaging status API, testing interface, international validation</li>
+                                <li>Multi-recipient support, self-delivery protection, mobile-first design</li>
+                                <li>2 months part-time + 3 months nearly full-time — early users engaged</li>
+                                <li>MIT License</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge badge-green">🧠 RAG</span>
+                        <div class="project-title">EdugestAI — Student Information Agent</div>
+                        <div class="project-tech">FastAPI · Ollama · LangChain · PostgreSQL · JWT</div>
+                        <div class="project-demo">
+                            <a href="https://github.com/jmuconto/EduGestAI" target="_blank">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>AI chat agent answering parent/teacher queries (attendance, grades, schedules)</li>
+                                <li>RAG over structured school data with role-based access control</li>
+                                <li>Conversation history, prompt filtering for data privacy</li>
+                                <li>MIT License</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item" onclick="toggleProjectDetails(this)">
+                        <span class="badge">📄 OSS</span>
+                        <div class="project-title">OpenResume — Resume Builder</div>
+                        <div class="project-tech">FastAPI · HTMX · Tailwind · WeasyPrint</div>
+                        <div class="project-demo">
+                            <a href="https://jmuconto.github.io/openresume" target="_blank">🔗 Live Demo</a>
+                            <a href="https://github.com/jmuconto/openresume" target="_blank" style="margin-left: 0.75rem;">🐙 GitHub</a>
+                        </div>
+                        <div class="project-description">
+                            <ul>
+                                <li>Lightweight resume builder generating clean PDFs from JSON</li>
+                                <li>Live preview, JSON input, one-click PDF export</li>
+                                <li>Zero heavy JS frameworks, fully responsive</li>
+                                <li>MIT License</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
             <h2 class="section-title" onclick="toggleSection(this)">Technical Skills</h2>
             <div class="section-content">
                 <div class="skills-grid">
                     <div class="skill-category">
-                        <div class="skill-title">Application Support</div>
-                        <div class="skill-list">L2/L3 Support, Incident Management, Problem Management, Change Management, RCA, Application Monitoring, SLA</div>
+                        <div class="skill-title">🧠 AI &amp; Automation</div>
+                        <div class="skill-list">Ollama LLM, LangChain, RAG, n8n, Zapier, Botpress, UIPath, Automation Anywhere</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Data Analysis</div>
-                        <div class="skill-list">SQL, Reporting, BI, Data Validation, Dashboards, Power BI, Advanced Excel, Streamlit/Pandas</div>
+                        <div class="skill-title">⚙️ Backend Development</div>
+                        <div class="skill-list">Python, Go, C#, PHP, FastAPI, Django, Flask, Laravel, .NET</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Programming</div>
-                        <div class="skill-list">Python, C#, PHP, Go, SQL, Ruby</div>
+                        <div class="skill-title">🗄️ Databases</div>
+                        <div class="skill-list">PostgreSQL, SQL Server, Oracle, MySQL, SQLite, MongoDB</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Backend & Integration</div>
-                        <div class="skill-list">FastAPI, Django, Ruby on Rails, Hanami, Flask, Laravel, ASP.NET, REST APIs, Postman</div>
+                        <div class="skill-title">☁️ DevOps &amp; Cloud</div>
+                        <div class="skill-list">Docker, GitHub Actions, GitLab CI/CD, Nginx, AWS Fundamentals</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Databases</div>
-                        <div class="skill-list">SQL Server, Oracle, PostgreSQL, MySQL, SQLite, MongoDB</div>
+                        <div class="skill-title">🔐 Security</div>
+                        <div class="skill-list">Secure Coding, OWASP Top 10, Nmap, Wireshark, CSP, XSS Prevention</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Automation & AI</div>
-                        <div class="skill-list">Python Automation, n8n, Zapier, UIPath, Automation Anywhere, Ollama LLM, Botpress</div>
+                        <div class="skill-title">📊 Incident &amp; Change</div>
+                        <div class="skill-list">ServiceNow, Jira, Notion, RCA, SLA Monitoring</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Infrastructure</div>
-                        <div class="skill-list">Linux, Windows Server, Docker, Git, GitHub Actions, GitLab CI/CD, Nginx, AWS Fundamentals</div>
+                        <div class="skill-title">🖥️ OS</div>
+                        <div class="skill-list">Windows Server, Linux</div>
                     </div>
                     <div class="skill-category">
-                        <div class="skill-title">Cybersecurity</div>
-                        <div class="skill-list">Secure Coding, Nmap, Wireshark</div>
+                        <div class="skill-title">📱 Frontend</div>
+                        <div class="skill-list">HTMX, Tailwind CSS, Vanilla JS, Responsive Design</div>
                     </div>
                 </div>
             </div>
@@ -570,7 +748,7 @@
                 </div>
                 <div class="education-item">
                     <div class="degree">Bachelor of Theology</div>
-                    <div class="institution">Messianic Faculty – São Paulo</div>
+                    <div class="institution">Messianic College – São Paulo</div>
                 </div>
             </div>
         </div>
@@ -579,14 +757,14 @@
             <h2 class="section-title" onclick="toggleSection(this)">Certifications</h2>
             <div class="section-content">
                 <div class="certification-list">
-                    <div class="certification-item">IBM – Business Intelligence</div>
-                    <div class="certification-item">IBM – Generative AI</div>
                     <div class="certification-item">Cisco – Cybersecurity</div>
                     <div class="certification-item">Cisco – Ethical Hacking</div>
                     <div class="certification-item">Cisco – Endpoint Security</div>
                     <div class="certification-item">Microsoft – C# Fundamentals</div>
                     <div class="certification-item">Automation Anywhere – RPA</div>
                     <div class="certification-item">UniAthena – Python Masterclass</div>
+                    <div class="certification-item">IBM – Business Intelligence</div>
+                    <div class="certification-item">IBM – Generative AI</div>
                 </div>
             </div>
         </div>
@@ -598,6 +776,16 @@
                     <strong>Portuguese</strong> (Native) | <strong>English</strong> (Fluent, B2) | <strong>Japanese</strong> (Basic, JLPT N4)
                 </div>
             </div>
+        </div>
+
+        <div class="footer-links">
+            📄 <strong>Live Portfolio:</strong> <a href="https://jmuconto.github.io/resume" target="_blank">jmuconto.github.io/resume</a>
+            &nbsp;·&nbsp;
+            🐙 <strong>GitHub:</strong> <a href="https://github.com/jmuconto" target="_blank">github.com/jmuconto</a>
+            &nbsp;·&nbsp;
+            📧 <a href="mailto:j.muconto@gmail.com">j.muconto@gmail.com</a>
+            <br>
+            <span style="font-size: 11px; color: #bbb;">Built with ❤️ — MIT License</span>
         </div>
     </div>
 
@@ -629,26 +817,36 @@
         function toggleLanguage(lang) {
             const langButtons = document.querySelectorAll('.lang-btn');
             langButtons.forEach(btn => btn.classList.remove('active'));
+
             if (lang === 'pt') {
-                // Redirect to Portuguese version if available
-                window.location.href = 'cv_pt.html';
+                // Check if Portuguese version exists
+                const ptLink = document.querySelector('a[href="cv_pt.html"]');
+                if (ptLink) {
+                    window.location.href = 'cv_pt.html';
+                } else {
+                    // Fallback: show a message
+                    alert('Versão em português em breve. / Portuguese version coming soon.');
+                    document.querySelector('.lang-btn[onclick="toggleLanguage(\'pt\')"]').classList.add('active');
+                }
             } else {
                 document.querySelector('.lang-btn[onclick="toggleLanguage(\'en\')"]').classList.add('active');
             }
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            // Copy to clipboard for contact items
             document.querySelectorAll('.contact-item[data-copy]').forEach(item => {
                 item.addEventListener('click', function() {
                     copyToClipboard(this.getAttribute('data-copy'), this);
                 });
             });
 
-            // Initialize all sections as collapsed except Profile
+            // Initialize all sections as collapsed except Professional Profile
             document.querySelectorAll('.section-content').forEach(content => {
-                if (!content.previousElementSibling.textContent.includes('Professional Profile')) {
+                const title = content.previousElementSibling;
+                if (title && !title.textContent.includes('Professional Profile')) {
                     content.classList.add('collapsed');
-                    content.previousElementSibling.classList.add('collapsed-title');
+                    title.classList.add('collapsed-title');
                 }
             });
         });
